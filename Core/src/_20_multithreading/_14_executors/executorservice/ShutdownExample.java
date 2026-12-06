@@ -9,7 +9,7 @@ import java.util.stream.IntStream;
 
 public class ShutdownExample {
 
-    static void main() {
+    public static void main(String[] args) throws InterruptedException, ExecutionException, TimeoutException {
         // create a thread pool:
         ExecutorService executorService = new ThreadPoolExecutor(
                 2, // core pool size - the number of threads that will always be alive
@@ -34,19 +34,20 @@ public class ShutdownExample {
         } finally {
             executorService.shutdown();
 
-            // awaitTermination() blocks until all tasks have completed execution after a shutdown request,
-            // or the timeout occurs, or the current thread is interrupted, whichever happens first.
             System.out.println("Waiting 2 SECONDS for termination... ");
-            boolean termination = false;
+            boolean termination;
             try {
+                // awaitTermination() blocks until all tasks have completed execution after a shutdown request,
+                // or the timeout occurs, or the current thread is interrupted, whichever happens first.
                 termination = executorService.awaitTermination(2, TimeUnit.SECONDS);
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
             System.out.println(termination ? "Executor terminated" : "Timeout elapsed before termination");
 
-            // shutDownNow() initiates an orderly shutdown in which previously submitted tasks are executed, but no new tasks will be accepted.
             System.out.println("FORCE SHUT DOWN executor service!");
+            // shutDownNow() attempts to stop all actively executing tasks, halts the processing of waiting tasks,
+            // and returns a list of the tasks that were awaiting execution.
             List<Runnable> notExecutedTasks = executorService.shutdownNow();
             String notExecutedTasksStr = notExecutedTasks.stream()
                     .map(Object::toString)
