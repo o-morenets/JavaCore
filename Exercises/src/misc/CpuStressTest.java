@@ -3,7 +3,7 @@ package misc;
 public class CpuStressTest {
 
     public static void main(String[] args) {
-        int numberOfThreads = Runtime.getRuntime().availableProcessors() + 5000; // максимально доступні ядра
+        int numberOfThreads = Runtime.getRuntime().availableProcessors(); // максимально доступні ядра
 
         System.out.println("Starting " + numberOfThreads + " threads to stress CPU...");
 
