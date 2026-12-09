@@ -42,29 +42,29 @@ public class LoyalCustomer {
 
         Collection<Integer> loyalCustomers = new ArrayList<>();
 
-//        Set<Integer> day1Customers = DAY_ONE_VISITS.stream()
-//                .map(PageView::customerId)
-//                .collect(Collectors.toSet());
-//
-//        Set<Integer> day2Customers = DAY_TWO_VISITS.stream()
-//                .map(PageView::customerId)
-//                .collect(Collectors.toSet());
-//
-//        Set<Integer> bothDays = new HashSet<>(day1Customers);
-//        bothDays.retainAll(day2Customers);
-//
-//        Map<Integer, Set<Integer>> pagesByCustomer =
-//                Stream.concat(DAY_ONE_VISITS.stream(), DAY_TWO_VISITS.stream())
-//                        .collect(Collectors.groupingBy(
-//                                PageView::customerId,
-//                                Collectors.mapping(PageView::pageId, Collectors.toSet())
-//                        ));
-//
-//        return bothDays.stream()
-//                .filter(id -> pagesByCustomer.getOrDefault(id, Set.of()).size() >= 2)
-//                .sorted()
-//                .collect(Collectors.toList());
+        Set<Integer> day1Customers = DAY_ONE_VISITS.stream()
+                .map(PageView::customerId)
+                .collect(Collectors.toSet());
 
-        return loyalCustomers;
+        Set<Integer> day2Customers = DAY_TWO_VISITS.stream()
+                .map(PageView::customerId)
+                .collect(Collectors.toSet());
+
+        Set<Integer> bothDays = new HashSet<>(day1Customers);
+        bothDays.retainAll(day2Customers);
+
+        Map<Integer, Set<Integer>> pagesByCustomer =
+                Stream.concat(DAY_ONE_VISITS.stream(), DAY_TWO_VISITS.stream())
+                        .collect(Collectors.groupingBy(
+                                PageView::customerId,
+                                Collectors.mapping(PageView::pageId, Collectors.toSet())
+                        ));
+
+        return bothDays.stream()
+                .filter(id -> pagesByCustomer.getOrDefault(id, Set.of()).size() >= 2)
+                .sorted()
+                .collect(Collectors.toList());
+//
+//        return loyalCustomers;
     }
 }
