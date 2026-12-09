@@ -22,15 +22,11 @@ public class SumOfDistinctNumbers {
         Map<Integer, Integer> freq = new HashMap<>();
 
         for (int num : a) {
-            Integer count = freq.get(num);
-            if (count == null) count = 0;
-            freq.put(num, count + 1);
+            freq.compute(num, (k, v) -> v == null ? 1 : v + 1);
         }
 
         for (int num : b) {
-            Integer count = freq.get(num);
-            if (count == null) count = 0;
-            freq.put(num, count + 1);
+            freq.compute(num, (k, v) -> v == null ? 1 : v + 1);
         }
 
         return freq.entrySet().stream()
@@ -40,7 +36,7 @@ public class SumOfDistinctNumbers {
                 .sum();
     }
 
-    static void main() {
+    public static void main(String[] args) {
         System.out.println(sumOfDistinctNumbers(new int[]{1, 5, 3, 8, 1}, new int[]{5, 4, 6, 7})); // 28
         System.out.println(sumOfDistinctNumbers(new int[]{1, 5, 3, 8}, new int[]{5, 1, 8, 3})); // 0
     }
