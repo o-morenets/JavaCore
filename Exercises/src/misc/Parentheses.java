@@ -2,7 +2,7 @@ package misc;
 
 public class Parentheses {
 
-    void main() {
+    public static void main(String[] args) {
         System.out.println(isBalanced("")); // true
         System.out.println(isBalanced("(())()(")); // false
         System.out.println(isBalanced("((()))")); // true
