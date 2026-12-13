@@ -17,8 +17,8 @@ public class Solution {
     private static int reverseSB(int num) {
         StringBuilder sb = new StringBuilder();
 
-        int sign = Math.abs(num);
-        sb.append(sign);
+        int absValue = Math.abs(num);
+        sb.append(absValue);
         sb.reverse();
 
         return num > 0 ? Integer.valueOf(sb.toString()) : -Integer.valueOf(sb.toString());
